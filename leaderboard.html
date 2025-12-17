@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard | Campus Carbon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans min-h-screen">
+    <nav class="bg-gray-800 p-4 flex justify-between items-center border-b border-gray-700">
+        <span class="font-bold text-xl text-green-400">Campus Hall of Fame</span>
+        <div class="flex items-center space-x-4">
+            <a href="index.html" class="hover:text-green-400">Tracker</a>
+            <a href="analytics.html" class="hover:text-green-400">Analytics</a>
+            <a href="leaderboard.html" class="underline font-bold text-green-400">Leaderboard</a>
+            <button onclick="exitApp()" class="bg-red-500 hover:bg-red-700 px-4 py-1 rounded text-sm font-bold transition">EXIT</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-10 max-w-3xl">
+        <h1 class="text-4xl font-black text-center mb-10 text-green-500 tracking-tight">🏆 TOP ECO-WARRIORS</h1>
+        <div id="leaderboardList" class="space-y-4 bg-gray-800 p-6 rounded-3xl border border-gray-700">
+            </div>
+    </main>
+
+    <script>
+        function exitApp() {
+            if(confirm("Exit and clear current user session?")) {
+                localStorage.removeItem('currentEcoUser');
+                window.close();
+                setTimeout(() => { window.location.href = "about:blank"; }, 100);
+            }
+        }
+        const FACTORS = { travel: 0.17, elec: 0.85, food: {meat:105, pasta:54, salad:33, fruits:21} };
+        let rankings = JSON.parse(localStorage.getItem('campusHall')) || [
+            { name: "Eco-Warrior 45", score: 112 },
+            { name: "Green Guru", score: 155 }
+        ];
+
+        const user = JSON.parse(localStorage.getItem('currentEcoUser'));
+        if (user) {
+            const userScore = (user.travel * 30 * FACTORS.travel) + (user.elec * FACTORS.elec) + FACTORS.food[user.food];
+            const existing = rankings.find(r => r.name === user.name);
+            if (!existing) rankings.push({ name: user.name, score: userScore });
+            else existing.score = userScore;
+        }
+
+        rankings.sort((a, b) => a.score - b.score);
+        localStorage.setItem('campusHall', JSON.stringify(rankings));
+
+        document.getElementById('leaderboardList').innerHTML = rankings.map((r, i) => `
+            <div class="flex justify-between items-center p-4 ${i === 0 ? 'bg-green-900/40 border border-green-500' : 'bg-gray-700'} rounded-2xl">
+                <span class="text-xl font-bold">#${i+1} ${r.name}</span>
+                <span class="font-mono text-green-400 font-bold">${r.score.toFixed(1)} kg</span>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>

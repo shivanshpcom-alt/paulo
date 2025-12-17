@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carbon Tracker | EcoCampus Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0f172a] text-slate-200 font-sans min-h-screen">
+    <nav class="backdrop-blur-md bg-slate-900/50 sticky top-0 z-50 border-b border-slate-700 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg rotate-12"></div>
+                <span class="text-xl font-black tracking-tighter text-white">ECO<span class="text-emerald-500">CAMPUS</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="index.html" class="text-emerald-400 border-b-2 border-emerald-400 pb-1">Tracker</a>
+                <a href="analytics.html" class="hover:text-emerald-400 transition">Analytics</a>
+                <a href="leaderboard.html" class="hover:text-emerald-400 transition">Leaderboard</a>
+            </div>
+            <button onclick="exitApp()" class="bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white px-4 py-1.5 rounded-full border border-red-500/50 text-xs font-bold transition-all">EXIT SYSTEM</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12">
+        <div class="grid lg:grid-cols-5 gap-12 items-start">
+            
+            <div class="lg:col-span-3 bg-slate-800/50 p-8 rounded-3xl border border-slate-700 shadow-2xl backdrop-blur-sm">
+                <h2 class="text-3xl font-bold text-white mb-2">Daily Activity Log</h2>
+                <p class="text-slate-400 mb-8 italic">Input your data to generate your environmental footprint.</p>
+                
+                <form id="proTracker" class="space-y-6">
+                    <div class="group">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 group-focus-within:text-emerald-400">Student Identity</label>
+                        <input type="text" id="name" placeholder="Full Name" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition" required>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Travel Distance (km/day)</label>
+                            <input type="number" id="travel" placeholder="0" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Transport Type</label>
+                            <select id="vehicle" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl outline-none">
+                                <option value="0.17">Petrol Car (170g/km)</option>
+                                <option value="0.12">Public Bus (120g/km)</option>
+                                <option value="0.05">Electric Scooter (50g/km)</option>
+                                <option value="0">Walking/Cycling (0g/km)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Electricity (kWh/day)</label>
+                            <input type="number" id="elec" placeholder="0" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Meal Selection</label>
+                            <select id="food" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl outline-none">
+                                <option value="3.5">High: Beef/Lamb (3.5kg CO2)</option>
+                                <option value="1.8">Medium: Poultry/Dairy (1.8kg CO2)</option>
+                                <option value="0.9">Low: Pasta/Grains (0.9kg CO2)</option>
+                                <option value="0.4">Minimal: Salad/Local Veg (0.4kg CO2)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 py-4 rounded-xl font-black uppercase tracking-widest shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all transform hover:-translate-y-1">
+                        Calculate Metrics
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-emerald-500/10 border border-emerald-500/20 p-6 rounded-3xl">
+                    <h3 class="text-emerald-400 font-bold mb-4 flex items-center gap-2">
+                        <span>🔬</span> Emission Constants
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between border-b border-slate-700 pb-2">
+                            <span class="text-slate-400">Electricity (Avg)</span>
+                            <span class="text-white font-mono">0.85kg / kWh</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-700 pb-2">
+                            <span class="text-slate-400">Petrol Vehicle</span>
+                            <span class="text-white font-mono">170g / km</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-700 pb-2">
+                            <span class="text-slate-400">Meat Meal</span>
+                            <span class="text-white font-mono">3.50kg CO2e</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-700 pb-2">
+                            <span class="text-slate-400">Veg/Vegan Meal</span>
+                            <span class="text-white font-mono">0.40kg CO2e</span>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-[10px] text-slate-500 leading-relaxed uppercase tracking-tighter">Based on IPCC Standard Emission Factors for 2024 Environment Sustainability reports.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function exitApp() {
+            if(confirm("Exit and wipe current user data?")) {
+                localStorage.removeItem('currentEcoUser');
+                window.close();
+                setTimeout(() => { window.location.href = "about:blank"; }, 100);
+            }
+        }
+
+        document.getElementById('proTracker').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('name').value,
+                travel: parseFloat(document.getElementById('travel').value),
+                vFactor: parseFloat(document.getElementById('vehicle').value),
+                elec: parseFloat(document.getElementById('elec').value),
+                fFactor: parseFloat(document.getElementById('food').value)
+            };
+            localStorage.setItem('currentEcoUser', JSON.stringify(data));
+            window.location.href = "analytics.html";
+        });
+    </script>
+</body>
+</html>
